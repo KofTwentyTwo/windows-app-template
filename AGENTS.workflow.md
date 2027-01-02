@@ -18,8 +18,10 @@ dotnet format Kof22App.slnx --verify-no-changes --severity warn --no-restore
 ## Rules
 
 - GitHub Flow: topic branch `<type>/<desc>` → PR to `main` → squash merge. Conventional
-  Commit titles, `git commit -S -s` (signature and DCO). Agents never merge, tag, release,
-  or change repository settings.
+  Commit titles, `git commit -S -s` (signature and DCO). Never push directly to `main`.
+- Follow `practice/changes.md` for independent review before each commit and clearance before
+  each push. Agents squash-merge current, cleared PRs after all required checks and approvals.
+  Use protected workflows for authorized settings changes, tags and publication. Verify the result.
 - `src/Kof22App` holds views and WinUI plumbing only. Logic, view models, and settings go
   in `src/Kof22App.Core`, held to 100% line coverage. Shell features (splash, About, log
   window, updates, theme, crash net) come from AppKit; do not re-implement them here.
